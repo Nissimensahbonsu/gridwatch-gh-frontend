@@ -72,37 +72,47 @@ nav a:hover {
 
 /* HOMEPAGE */
 
-.hero {
+.intro {
     text-align: center;
-    padding: 70px 20px;
+    padding: clamp(48px, 8vw, 88px) 24px;
     background-color: var(--brand-light);
 }
 
-.hero h1 {
+.intro h1 {
     color: var(--brand-blue);
-    font-size: 32px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
     margin-bottom: 15px;
 }
 
-.hero p {
-    margin-bottom: 20px;
+.intro p {
+    max-width: 760px;
+    margin: 0 auto 24px;
 }
 
 .features {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.features h2 {
+    color: var(--brand-blue);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    padding: 40px 20px;
 }
 
 .feature-card {
     background-color: var(--white);
     padding: 25px;
     border-radius: 8px;
-    flex: 1;
-    min-width: 220px;
-    max-width: 350px;
+    min-width: 0;
     text-align: center;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
@@ -130,6 +140,17 @@ nav a:hover {
 
 .btn:hover {
     background-color: var(--brand-blue-dark);
+}
+
+.btn.secondary {
+    background-color: var(--white);
+    color: var(--brand-blue);
+    border: 1px solid var(--brand-blue);
+    margin-left: 8px;
+}
+
+.btn.secondary:hover {
+    background-color: var(--brand-light);
 }
 
 button:disabled {
@@ -427,17 +448,16 @@ footer {
         justify-content: center;
     }
 
-    .hero h1 {
-        font-size: 25px;
+    .intro h1 {
+        font-size: 32px;
     }
 
     .dashboard-cards {
         flex-direction: column;
     }
 
-    .features {
-        flex-direction: column;
-        align-items: center;
+    .feature-container {
+        grid-template-columns: 1fr;
     }
 
     .feature-card {
