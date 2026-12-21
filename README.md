@@ -116,6 +116,7 @@ AI tools were used occasionally during development, mainly to explain concepts a
 | ChatGPT | Explain some JavaScript, Node.js and Express concepts. | I reviewed the explanations and applied what I understood to my code. |
 | ChatGPT | Help identify and troubleshoot backend errors. | I checked suggested corrections and tested the routes. |
 | ChatGPT | Clarify frontend and backend communication. | I implemented and connected the frontend pages with the backend functionality. |
+| GitHub Copilot | Debug frontend JavaScript and CSS, and trace frontend-to-backend request issues. | I reviewed the suggestions and tested the changes in the application. |
 
 ### Personal Reflection
 
