@@ -5,7 +5,7 @@ Static HTML, CSS, and JavaScript frontend for GRIDWATCH GH. It has no build step
 ## Features
 
 - Submit and browse outage reports, search and filter reports, and confirm other users' reports.
-- Manage account details, view safety tips and area summaries, and read advisories.
+- Manage account details, browse and save safety tips, view saved tips and area summaries, and read advisories.
 - Administer report status, safety tips, advisories, and system statistics.
 
 ## Run locally
