@@ -21,10 +21,10 @@ Administrators can manage outage report statuses, publish safety tips and adviso
 
 | Component | Deployment Link |
 | --- | --- |
-| Frontend (GitHub Pages) | [Add frontend link] |
-| Backend (Render) | [Add backend link] |
-| Frontend repository | [Add frontend repository link] |
-| Backend repository | [Add backend repository link] |
+| Frontend (GitHub Pages) | https://nissimensahbonsu.github.io/gridwatch-gh-frontend/ |
+| Backend (Render) | https://gridwatch-gh-backend-r968.onrender.com |
+| Frontend repository | https://github.com/Nissimensahbonsu/gridwatch-gh-frontend|
+| Backend repository | https://github.com/Nissimensahbonsu/gridwatch-gh-backend |
 
 ## 3. Login Details
 
@@ -32,13 +32,13 @@ Users can register their own accounts. An administrator account is required to a
 
 **Test User Account**
 
-- Email: [Add test user email]
-- Password: [Add test user password]
+- Email: jm@gmail.com
+- Password: jm123456
 
 **Administrator Account**
 
-- Email: [Add admin email]
-- Password: [Add admin password]
+- Email: gridwatchadmin@gmail.com
+- Password: Admin12345
 
 Replace these placeholders with working test credentials before submission. Do not commit real passwords or environment files.
 
