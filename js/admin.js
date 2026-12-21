@@ -116,6 +116,15 @@ if (!user || !token || user.role !== 'admin') {
                 reportCard.appendChild(statusSelect);
                 reportCard.appendChild(updateButton);
 
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.textContent = 'Delete Report';
+                deleteButton.className = 'btn';
+                deleteButton.addEventListener('click', function() {
+                    deleteReport(report.report_id);
+                });
+                reportCard.appendChild(deleteButton);
+
                 reportsList.appendChild(reportCard);
             });
 
@@ -159,6 +168,157 @@ if (!user || !token || user.role !== 'admin') {
         }
     }
 
+    async function deleteReport(reportId) {
+        if (!window.confirm('Delete this outage report? This action cannot be undone.')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                window.GRIDWATCH_API_URL + '/admin/reports/' + reportId,
+                {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                }
+            );
+            const data = await response.json().catch(function() { return {}; });
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to delete outage report.');
+            }
+
+            alert(data.message);
+            await loadAdminReports();
+            await loadStatistics();
+        } catch (error) {
+            alert(error.message || 'Unable to delete outage report.');
+        }
+    }
+
+    async function loadAdminAdvisories() {
+        const advisoriesList = document.getElementById('adminAdvisories');
+        if (!advisoriesList) return;
+
+        try {
+            const response = await fetch(window.GRIDWATCH_API_URL + '/advisories');
+            const data = await response.json().catch(function() { return {}; });
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to load advisories.');
+            }
+
+            advisoriesList.replaceChildren();
+
+            if (!Array.isArray(data.advisories) || data.advisories.length === 0) {
+                advisoriesList.textContent = 'No advisories have been published.';
+                return;
+            }
+
+            data.advisories.forEach(function(advisory) {
+                const card = document.createElement('div');
+                card.className = 'report-card';
+
+                const title = document.createElement('h3');
+                title.textContent = advisory.title;
+
+                const message = document.createElement('p');
+                message.textContent = advisory.message;
+
+                const region = document.createElement('p');
+                region.textContent = 'Region: ' + (advisory.region || 'All regions');
+
+                const editButton = document.createElement('button');
+                editButton.type = 'button';
+                editButton.textContent = 'Edit Advisory';
+                editButton.className = 'btn';
+                editButton.addEventListener('click', function() {
+                    editAdvisory(advisory);
+                });
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.textContent = 'Delete Advisory';
+                deleteButton.className = 'btn';
+                deleteButton.addEventListener('click', function() {
+                    deleteAdvisory(advisory.advisory_id);
+                });
+
+                card.appendChild(title);
+                card.appendChild(message);
+                card.appendChild(region);
+                card.appendChild(editButton);
+                card.appendChild(deleteButton);
+                advisoriesList.appendChild(card);
+            });
+        } catch (error) {
+            advisoriesList.textContent = error.message || 'Unable to load advisories.';
+        }
+    }
+
+    async function editAdvisory(advisory) {
+        const title = window.prompt('Edit advisory title:', advisory.title);
+        if (title === null) return;
+
+        const message = window.prompt('Edit advisory message:', advisory.message);
+        if (message === null) return;
+
+        const region = window.prompt('Edit region (leave blank for all regions):', advisory.region || '');
+        if (region === null) return;
+
+        try {
+            const response = await fetch(
+                window.GRIDWATCH_API_URL + '/advisories/' + advisory.advisory_id,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        title: title.trim(),
+                        message: message.trim(),
+                        region: region.trim() || null
+                    })
+                }
+            );
+            const data = await response.json().catch(function() { return {}; });
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to update advisory.');
+            }
+
+            alert(data.message);
+            await loadAdminAdvisories();
+        } catch (error) {
+            alert(error.message || 'Unable to update advisory.');
+        }
+    }
+
+    async function deleteAdvisory(advisoryId) {
+        if (!window.confirm('Delete this advisory? This action cannot be undone.')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                window.GRIDWATCH_API_URL + '/advisories/' + advisoryId,
+                {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                }
+            );
+            const data = await response.json().catch(function() { return {}; });
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to delete advisory.');
+            }
+
+            alert(data.message);
+            await loadAdminAdvisories();
+        } catch (error) {
+            alert(error.message || 'Unable to delete advisory.');
+        }
+    }
 
     // PUBLISH SAFETY TIPS
     const tipForm = document.getElementById('tipForm');
@@ -236,11 +396,51 @@ if (!user || !token || user.role !== 'admin') {
 
                 if (response.ok) {
                     advisoryForm.reset();
+                    loadAdminAdvisories();
                 }
 
             } catch (error) {
                 document.getElementById('advisoryFeedback').textContent =
                     'Unable to post electricity advisory.';
+            }
+        });
+    }
+
+    const passwordResetForm = document.getElementById('passwordResetForm');
+
+    if (passwordResetForm) {
+        passwordResetForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const feedback = document.getElementById('passwordResetFeedback');
+            const email = document.getElementById('resetUserEmail').value;
+            const temporaryPassword = document.getElementById('temporaryPassword').value;
+
+            try {
+                const response = await fetch(
+                    window.GRIDWATCH_API_URL + '/admin/users/password-reset',
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + token
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            temporary_password: temporaryPassword
+                        })
+                    }
+                );
+                const data = await response.json().catch(function() { return {}; });
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Unable to reset this password.');
+                }
+
+                feedback.textContent = data.message;
+                passwordResetForm.reset();
+            } catch (error) {
+                feedback.textContent = error.message || 'Unable to reset this password.';
             }
         });
     }
@@ -259,4 +459,5 @@ if (!user || !token || user.role !== 'admin') {
     // LOAD ADMIN DASHBOARD
     loadStatistics();
     loadAdminReports();
+    loadAdminAdvisories();
 }

@@ -22,7 +22,8 @@
                 <a href="#overview">Dashboard</a>
                 <a href="#reports">Manage Reports</a>
                 <a href="#tips">Publish Safety Tips</a>
-                <a href="#advisories">Post Advisories</a>
+                <a href="#advisories">Manage Advisories</a>
+                <a href="#passwordReset">Reset User Password</a>
                 <a href="index.html" id="logout">Logout</a>
             </nav>
 
@@ -87,6 +88,22 @@
 
             </section>
 
+            <section class="admin-section" id="passwordReset">
+                <h2>Reset a User Password</h2>
+                <p>Set a temporary password and share it with the user privately. Ask them to change it after signing in.</p>
+
+                <form id="passwordResetForm">
+                    <label for="resetUserEmail">User email</label>
+                    <input type="email" id="resetUserEmail" required>
+
+                    <label for="temporaryPassword">Temporary password</label>
+                    <input type="password" id="temporaryPassword" minlength="8" required>
+
+                    <button type="submit" class="btn btn-primary">Set Temporary Password</button>
+                    <p id="passwordResetFeedback" aria-live="polite"></p>
+                </form>
+            </section>
+
 
             <!-- PUBLISH SAFETY TIPS -->
             <section class="admin-section" id="tips">
@@ -148,6 +165,11 @@
                     <p id="advisoryFeedback"></p>
 
                 </form>
+
+                <h3>Published Advisories</h3>
+                <div id="adminAdvisories" aria-live="polite">
+                    Loading advisories...
+                </div>
 
             </section>
 

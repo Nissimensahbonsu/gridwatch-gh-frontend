@@ -328,6 +328,17 @@ textarea {
     min-width: 250px;
 }
 
+#adminAdvisories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#adminAdvisories .report-card {
+    flex: 1;
+    min-width: 250px;
+}
+
 #adminReports select {
     margin-top: 10px;
 }
@@ -367,7 +378,9 @@ textarea {
 #message,
 #reportMessage,
 #tipMessage,
-#advisoryFeedback {
+#advisoryFeedback,
+#passwordChangeMessage,
+#passwordResetFeedback {
     color: var(--brand-blue);
     font-weight: bold;
     margin-top: 10px;
@@ -475,6 +488,10 @@ footer {
     }
 
     #adminReports {
+        flex-direction: column;
+    }
+
+    #adminAdvisories {
         flex-direction: column;
     }
 
