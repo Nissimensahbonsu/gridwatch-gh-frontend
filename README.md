@@ -42,35 +42,35 @@ Users can register their own accounts. An administrator account is required to a
 
 Replace these placeholders with working test credentials before submission. Do not commit real passwords or environment files.
 
-## 4. Feature Checklist
+## 4. Feature Checklist (with ✅ or ❌ for each requirement)
 
 ### User Accounts and Profiles
 
-- [x] User registration and login.
-- [x] JWT authentication for protected actions.
-- [x] View and edit profile details.
-- [x] Collect the user's region, district and community.
+- ✅ User registration and login.
+- ✅ JWT authentication for protected actions.
+- ✅ View and edit profile details.
+- ✅ Collect the user's region, district and community.
 
 ### Outage Reporting and Updates
 
-- [x] Submit outage reports.
-- [x] View reports from users.
-- [x] Search reports and filter them by status.
-- [x] Confirm another user's outage report.
+- ✅ Submit outage reports.
+- ✅ View reports from users.
+- ✅ Search reports and filter them by status.
+- ✅ Confirm another user's outage report.
 
 ### Community Features
 
-- [x] View electricity safety tips.
-- [x] Bookmark tips and view saved tips.
-- [x] View outage summaries by area.
-- [x] View electricity advisories.
+- ✅ View electricity safety tips.
+- ✅ Bookmark tips and view saved tips.
+- ✅ View outage summaries by area.
+- ✅ View electricity advisories.
 
 ### Administration
 
-- [x] Admin-only dashboard and API access.
-- [x] View outage reports and update their statuses.
-- [x] Publish safety tips and advisories.
-- [x] View user and outage statistics.
+- ✅ Admin-only dashboard and API access.
+- ✅ View outage reports and update their statuses.
+- ✅ Publish safety tips and advisories.
+- ✅ View user and outage statistics.
 
 The frontend and backend flows have been checked with a mock database. A live PostgreSQL and deployment check should be completed before submission.
 
