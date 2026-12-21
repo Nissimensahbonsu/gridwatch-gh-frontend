@@ -13,6 +13,10 @@ async function loadTips() {
         const response = await fetch(url);
         const data = await response.json();
 
+        if (!response.ok) {
+            throw new Error(data.message || 'Unable to load safety tips.');
+        }
+
         const tipsList = document.getElementById('tipsList');
 
         tipsList.innerHTML = '';
@@ -24,17 +28,34 @@ async function loadTips() {
 
         data.tips.forEach(function(tip) {
             const tipCard = document.createElement('div');
-
             tipCard.className = 'report-card';
 
-            tipCard.innerHTML = `
-                <h3>${tip.title}</h3>
-                <p>${tip.content}</p>
-                <p><strong>Category:</strong> ${tip.category || 'General'}</p>
-                <button class="btn" onclick="bookmarkTip(${tip.tip_id})">
-                    Bookmark
-                </button>
-            `;
+            const title = document.createElement('h3');
+            title.textContent = tip.title || '';
+
+            const content = document.createElement('p');
+            content.textContent = tip.content || '';
+
+            const categoryLabel = document.createElement('p');
+            const categoryName = document.createElement('strong');
+            categoryName.textContent = 'Category: ';
+            categoryLabel.appendChild(categoryName);
+            categoryLabel.appendChild(
+                document.createTextNode(tip.category || 'General')
+            );
+
+            const bookmarkButton = document.createElement('button');
+            bookmarkButton.type = 'button';
+            bookmarkButton.className = 'btn';
+            bookmarkButton.textContent = 'Bookmark';
+            bookmarkButton.addEventListener('click', function() {
+                bookmarkTip(tip.tip_id);
+            });
+
+            tipCard.appendChild(title);
+            tipCard.appendChild(content);
+            tipCard.appendChild(categoryLabel);
+            tipCard.appendChild(bookmarkButton);
 
             tipsList.appendChild(tipCard);
         });
