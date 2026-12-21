@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Tips - GRIDWATCH GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>GRIDWATCH GH</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report Outage</a>
+            <a href="index.html" id="logout">Logout</a>
+        </nav>
+    </header>
+
+    <section class="dashboard-section">
+        <h1>Electricity Safety Tips</h1>
+        <p>Learn how to stay safe during electricity outages.</p>
+
+        <label for="category">Filter by category:</label>
+
+        <select id="category">
+            <option value="">All Categories</option>
+            <option value="Electrical Safety">Electrical Safety</option>
+            <option value="Emergency">Emergency</option>
+            <option value="Power Outage">Power Outage</option>
+        </select>
+
+        <div id="tipsList">
+            Loading safety tips...
+        </div>
+    </section>
+
+    <script src="js/config.js"></script>
+    <script src="js/tips.js"></script>
+
+</body>
+</html>

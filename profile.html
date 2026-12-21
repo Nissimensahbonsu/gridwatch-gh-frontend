@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - GRIDWATCH GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="user-header">
+        <div>
+            <h2>GRIDWATCH GH</h2>
+            <p>My Account</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report Outage</a>
+            <a href="tips.html">Safety Tips</a>
+            <a href="profile.html">My Profile</a>
+            <a href="index.html" id="logout">Logout</a>
+        </nav>
+    </header>
+
+    <main class="user-main">
+
+        <section class="dashboard-content">
+
+            <h1>My Profile</h1>
+            <p>View and manage your account information.</p>
+
+            <div class="profile-details">
+
+                <div class="profile-item">
+                    <h3>Full Name</h3>
+                    <div class="profile-location">
+                        <p id="profileName"></p>
+                        <button type="button" class="edit-button"
+                            onclick="editProfileField('full_name')">Edit</button>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <h3>Email Address</h3>
+                    <div class="profile-location">
+                        <p id="profileEmail"></p>
+                        <button type="button" class="edit-button"
+                            onclick="editProfileField('email')">Edit</button>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <h3>Phone Number</h3>
+                    <div class="profile-location">
+                        <p id="profilePhone"></p>
+                        <button type="button" class="edit-button"
+                            onclick="editProfileField('phone')">Edit</button>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <h3>Region</h3>
+                    <div class="profile-location">
+                        <p id="profileRegion"></p>
+                        <button type="button" class="edit-button"
+                            onclick="editProfileField('region')">Edit</button>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <h3>District</h3>
+                    <div class="profile-location">
+                        <p id="profileDistrict"></p>
+                        <button type="button" class="edit-button"
+                            onclick="editProfileField('district')">Edit</button>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <h3>Community</h3>
+                    <div class="profile-location">
+                        <p id="profileCommunity"></p>
+                        <button type="button" class="edit-button"
+                            onclick="editProfileField('community')">Edit</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="profileMessage"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GRIDWATCH GH. All rights reserved.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

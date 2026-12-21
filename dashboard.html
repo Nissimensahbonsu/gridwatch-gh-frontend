@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GRIDWATCH GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="user-dashboard">
+
+    <!-- USER HEADER -->
+    <header class="user-header">
+        <div>
+            <h2>GRIDWATCH GH</h2>
+            <p>Electricity Outage Information System</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="report.html">Submit Report</a>
+            <a href="index.html" id="logout">Logout</a>
+
+            <a href="profile.html" class="profile-icon" title="My Profile" aria-label="My Profile">
+                <span aria-hidden="true">&#128100;</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="user-main">
+
+        <section class="dashboard-section">
+            <h1 id="welcomeMessage">Welcome to GRIDWATCH GH</h1>
+            <p>Stay informed about electricity outages and updates in your community.</p>
+        </section>
+
+        <!-- OUTAGE REPORTS -->
+        <section class="dashboard-content">
+            <h2>Recent Outage Reports</h2>
+            <p>Outage reports submitted by users across different communities.</p>
+
+            <form id="reportFilters" class="report-filters">
+                <label for="reportSearch">Search reports</label>
+                <input type="search" id="reportSearch" placeholder="Region, district, community or description">
+
+                <label for="reportStatus">Filter by status</label>
+                <select id="reportStatus">
+                    <option value="">All statuses</option>
+                    <option value="reported">Reported</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">Apply filters</button>
+                <button type="reset" class="btn">Clear</button>
+            </form>
+
+            <div id="reportsList" aria-live="polite">
+                Loading outage reports...
+            </div>
+        </section>
+
+        <!-- SAFETY TIPS -->
+        <section class="dashboard-content">
+            <h2>Electricity Safety Tips</h2>
+            <p>Important safety information to help protect you during electricity outages.</p>
+
+            <div id="tipsList" aria-live="polite">
+                Loading safety tips...
+            </div>
+        </section>
+
+        <!-- AREA SUMMARIES -->
+        <section class="dashboard-content">
+            <h2>Outage Summaries by Area</h2>
+            <p>See the number and status of reported outages in different areas.</p>
+
+            <div id="summaryList" aria-live="polite">
+                Loading area summaries...
+            </div>
+        </section>
+
+        <!-- ELECTRICITY ADVISORIES -->
+        <section class="dashboard-content">
+            <h2>Electricity Advisories</h2>
+            <p>Important announcements published by administrators.</p>
+
+            <div id="advisoriesList" aria-live="polite">
+                Loading advisories...
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GRIDWATCH GH. All rights reserved.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

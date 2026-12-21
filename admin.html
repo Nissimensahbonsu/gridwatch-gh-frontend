@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GRIDWATCH GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ADMIN SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <h2>GRIDWATCH GH</h2>
+            <p class="admin-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="#overview">Dashboard</a>
+                <a href="#reports">Manage Reports</a>
+                <a href="#tips">Publish Safety Tips</a>
+                <a href="#advisories">Post Advisories</a>
+                <a href="index.html" id="logout">Logout</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN ADMIN CONTENT -->
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+                <div>
+                    <h1>Administration Dashboard</h1>
+                    <p>Manage GRIDWATCH GH activities and outage information.</p>
+                </div>
+
+                <span class="admin-badge">Administrator</span>
+            </header>
+
+
+            <!-- STATISTICS -->
+            <section class="admin-section" id="overview">
+
+                <h2>System Overview</h2>
+
+                <div class="admin-statistics">
+
+                    <div class="admin-stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <h3>Total Outage Reports</h3>
+                        <p id="totalReports">0</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <h3>Confirmed Reports</h3>
+                        <p id="confirmedReports">0</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <h3>Resolved Reports</h3>
+                        <p id="resolvedReports">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MANAGE OUTAGE REPORTS -->
+            <section class="admin-section" id="reports">
+
+                <h2>Manage Outage Reports</h2>
+
+                <p>View reports submitted by users and update their status.</p>
+
+                <div id="adminReports">
+                    Loading outage reports...
+                </div>
+
+            </section>
+
+
+            <!-- PUBLISH SAFETY TIPS -->
+            <section class="admin-section" id="tips">
+
+                <h2>Publish Safety Tips</h2>
+
+                <form id="tipForm">
+
+                    <label for="tipTitle">Tip Title</label>
+                    <input type="text" id="tipTitle"
+                        placeholder="Enter safety tip title" required>
+
+                    <label for="tipContent">Tip Content</label>
+                    <textarea id="tipContent"
+                        placeholder="Enter safety tip details" required></textarea>
+
+                    <label for="tipCategory">Category</label>
+                    <select id="tipCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Electrical Safety">Electrical Safety</option>
+                        <option value="Emergency">Emergency</option>
+                        <option value="Power Outage">Power Outage</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Publish Safety Tip
+                    </button>
+
+                    <p id="tipMessage"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- POST ELECTRICITY ADVISORIES -->
+            <section class="admin-section" id="advisories">
+
+                <h2>Post Electricity Advisories</h2>
+
+                <form id="advisoryForm">
+
+                    <label for="advisoryTitle">Advisory Title</label>
+                    <input type="text" id="advisoryTitle"
+                        placeholder="Enter advisory title" required>
+
+                    <label for="advisoryMessage">Advisory Message</label>
+                    <textarea id="advisoryMessage"
+                        placeholder="Enter advisory details" required></textarea>
+
+                    <label for="advisoryRegion">Region</label>
+                    <input type="text" id="advisoryRegion"
+                        placeholder="Enter region (leave empty for all regions)">
+
+                    <button type="submit" class="btn btn-primary">
+                        Post Advisory
+                    </button>
+
+                    <p id="advisoryFeedback"></p>
+
+                </form>
+
+            </section>
+
+
+            <footer class="admin-footer">
+                <p>&copy; 2026 GRIDWATCH GH. Admin Panel.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

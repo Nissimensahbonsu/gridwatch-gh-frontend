@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Outage - GRIDWATCH GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- USER HEADER -->
+    <header class="user-header">
+
+        <div>
+            <h2>GRIDWATCH GH</h2>
+            <p>Electricity Outage Information System</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report Outage</a>
+            <a href="tips.html">Safety Tips</a>
+            <a href="profile.html">My Profile</a>
+            <a href="index.html" id="logout">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- REPORT FORM -->
+    <main class="user-main">
+
+        <section class="dashboard-content">
+
+            <h1>Report an Electricity Outage</h1>
+
+            <p>
+                Experiencing a power outage? Submit a report to inform
+                other users in your community.
+            </p>
+
+            <form id="reportForm">
+
+                <div class="form-group">
+                    <label for="region">Region</label>
+
+                    <input
+                        type="text"
+                        id="region"
+                        list="ghanaRegions"
+                        placeholder="Select or enter your region"
+                        required
+                    >
+
+                    <datalist id="ghanaRegions">
+                        <option value="Ahafo">
+                        <option value="Ashanti">
+                        <option value="Bono">
+                        <option value="Bono East">
+                        <option value="Central">
+                        <option value="Eastern">
+                        <option value="Greater Accra">
+                        <option value="North East">
+                        <option value="Northern">
+                        <option value="Oti">
+                        <option value="Savannah">
+                        <option value="Upper East">
+                        <option value="Upper West">
+                        <option value="Volta">
+                        <option value="Western">
+                        <option value="Western North">
+                    </datalist>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="district">District</label>
+
+                    <input
+                        type="text"
+                        id="district"
+                        placeholder="Enter your district"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="community">Community</label>
+
+                    <input
+                        type="text"
+                        id="community"
+                        placeholder="Enter your community"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="description">Outage Description</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe the outage in your area"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="outage_start">When did the outage start?</label>
+
+                    <input
+                        type="datetime-local"
+                        id="outage_start"
+                    >
+                </div>
+
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Outage Report
+                </button>
+
+                <p id="reportMessage"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 GRIDWATCH GH. All rights reserved.</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/report.js"></script>
+
+</body>
+</html>

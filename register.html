@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - GRIDWATCH GH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>GRIDWATCH GH</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="form-section">
+        <h1>Create Your Account</h1>
+        <p>Join GRIDWATCH GH and stay informed about electricity outages.</p>
+
+        <form id="registerForm">
+
+            <input type="text" id="full_name" placeholder="Full Name" required>
+
+            <input type="email" id="email" placeholder="Email Address" required>
+
+            <input type="password" id="password" placeholder="Password" required>
+
+            <input type="text" id="phone" placeholder="Phone Number" required>
+
+            <input list="regions" id="region" placeholder=" select region" required>
+
+            <datalist id="regions">
+                <option value="Ahafo">
+                <option value="Ashanti">
+                <option value="Bono">
+                <option value="Bono East">
+                <option value="Central">
+                <option value="Eastern">
+                <option value="Greater Accra">
+                <option value="North East">
+                <option value="Northern">
+                <option value="Oti">
+                <option value="Savannah">
+                <option value="Upper East">
+                <option value="Upper West">
+                <option value="Volta">
+                <option value="Western">
+                <option value="Western North">
+            </datalist>
+
+            <input type="text" id="district" placeholder="District" required>
+
+            <input type="text" id="community" placeholder="Community" required>
+
+            <button type="submit" class="btn">Register</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </section>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
