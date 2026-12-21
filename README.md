@@ -21,10 +21,10 @@ Administrators can manage outage report statuses, publish safety tips and adviso
 
 | Component | Deployment Link |
 | --- | --- |
-| Frontend (GitHub Pages) | https://nissimensahbonsu.github.io/gridwatch-gh-frontend/ |
-| Backend (Render) | https://gridwatch-gh-backend-r968.onrender.com |
-| Frontend repository | https://github.com/Nissimensahbonsu/gridwatch-gh-frontend|
-| Backend repository | https://github.com/Nissimensahbonsu/gridwatch-gh-backend |
+| Frontend app (GitHub Pages) | [Open app](https://nissimensahbonsu.github.io/gridwatch-gh-frontend/) |
+| Backend API (Render) | [Open API](https://gridwatch-gh-backend-r968.onrender.com/) |
+| Frontend repository | [View repository](https://github.com/Nissimensahbonsu/gridwatch-gh-frontend) |
+| Backend repository | [View repository](https://github.com/Nissimensahbonsu/gridwatch-gh-backend) |
 
 ## 3. Login Details
 
